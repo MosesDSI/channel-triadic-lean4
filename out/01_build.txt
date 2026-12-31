@@ -1,0 +1,15 @@
+﻿=== lake build -v (fresh: no .lake existed), UTC 2026-12-31T21:24:39Z / local 2026-12-31T15:24:39-06:00
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+info: VerifyChannelTriadic: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [0/5] Ran job computation
+✔ [1/5] Ran VerifyChannelTriadic:extraDep
+ℹ [2/5] Built ChannelTriadic.Core (2.6s)
+trace: .> LEAN_PATH=D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\lib\lean c:\Users\Divin\.elan\toolchains\leanprover--lean4---v4.33.1\bin\lean.exe D:\ContinuumBridge\VerifyChannelTriadic\ChannelTriadic\Core.lean -o D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\lib\lean\ChannelTriadic\Core.olean -i D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\lib\lean\ChannelTriadic\Core.ilean -c D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\ir\ChannelTriadic\Core.c --setup D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\ir\ChannelTriadic\Core.setup.json --json
+ℹ [3/5] Built ChannelTriadic.ChannelGraph (1.8s)
+trace: .> LEAN_PATH=D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\lib\lean c:\Users\Divin\.elan\toolchains\leanprover--lean4---v4.33.1\bin\lean.exe D:\ContinuumBridge\VerifyChannelTriadic\ChannelTriadic\ChannelGraph.lean -o D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\lib\lean\ChannelTriadic\ChannelGraph.olean -i D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\lib\lean\ChannelTriadic\ChannelGraph.ilean -c D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\ir\ChannelTriadic\ChannelGraph.c --setup D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\ir\ChannelTriadic\ChannelGraph.setup.json --json
+ℹ [4/5] Built ChannelTriadic.TriadicChannel21 (2.6s)
+trace: .> LEAN_PATH=D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\lib\lean c:\Users\Divin\.elan\toolchains\leanprover--lean4---v4.33.1\bin\lean.exe D:\ContinuumBridge\VerifyChannelTriadic\ChannelTriadic\TriadicChannel21.lean -o D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\lib\lean\ChannelTriadic\TriadicChannel21.olean -i D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\lib\lean\ChannelTriadic\TriadicChannel21.ilean -c D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\ir\ChannelTriadic\TriadicChannel21.c --setup D:\ContinuumBridge\VerifyChannelTriadic\.lake\build\ir\ChannelTriadic\TriadicChannel21.setup.json --json
+✔ [5/5] Ran VerifyChannelTriadic/ChannelTriadic:default
+Build completed successfully (5 jobs).
+lake build exit 0

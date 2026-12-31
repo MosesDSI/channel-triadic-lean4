@@ -1,0 +1,6 @@
+﻿=== lake env lean ChannelTriadic\Core.lean
+exit 0
+=== lake env lean ChannelTriadic\ChannelGraph.lean
+exit 0
+=== lake env lean ChannelTriadic\TriadicChannel21.lean
+exit 0

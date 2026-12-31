@@ -1,0 +1,13 @@
+﻿=== positive control: NatOpsControl (must flag sampleNatSub)
+== NatOpsControl: 1 declarations scanned, 0 allowed, 1 unallowed Nat sub/div/mod
+   HIT      NatOpsControl.sampleNatSub Nat-operator HSub.hSub
+exit 1
+=== ChannelTriadic.Core, no --allow
+== ChannelTriadic.Core: 273 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== ChannelTriadic.ChannelGraph, no --allow
+== ChannelTriadic.ChannelGraph: 98 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0
+=== ChannelTriadic.TriadicChannel21, no --allow
+== ChannelTriadic.TriadicChannel21: 96 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod
+exit 0

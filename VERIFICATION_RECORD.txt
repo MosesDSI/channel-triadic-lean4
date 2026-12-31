@@ -1,0 +1,73 @@
+VERIFICATION RECORD — VerifyChannelTriadic (Volume 6: Channel Cut-Resistance, S3 Parity-21 & Universal Omega_m)
+================================================================================
+Audit Build UTC : 2026-12-31T21:24:39Z (local 2026-12-31T15:24:39-06:00)
+Gates Done UTC  : 2026-12-31T21:29:03Z (local 2026-12-31T15:29:03-06:00)
+Standard: PrimitiveReflexivity/AGENTS.md, "Zero-Axiom Lean 4 Verification & Hygiene Standard"
+(8-gate hardened, zero grep: standard 6 gates + Gate 7 zero-trust stock-Lean RefereeCheck.lean --trust=0
++ Gate 8 full transitive dependency & NatOps closure AuditClosure.lean; verified via ./verify_all.ps1).
+
+Files (isolated standalone package ./VerifyChannelTriadic):
+  ChannelTriadic/Core.lean             Pure Nat algebra, additive order (NatLe/NatLt), pow2,
+                                       strong induction, splitDiff, signed difference pairs (DZ)
+  ChannelTriadic/ChannelGraph.lean     Pure Nat/List finite channel graphs (zero Finset, zero NatOps),
+                                       single-cut pigeonhole (cut_hit_at_most_one), multi-cut survival
+                                       (cut_surviving_paths), headline cut-resistance theorem
+                                       (cut_resistance_of_disjoint_paths), constructive k-path resilience
+                                       ladder (k = 1, 2, ..., 21), and load-bearing negative control
+                                       (shared_bottleneck_breaks_resilience)
+  ChannelTriadic/TriadicChannel21.lean Pure additive pairwise channel count edgeCount n (zero /2,
+                                       edgeCount 7 = 21), exact S3 signed parity determinant det3DZ over DZ
+                                       (det3 = (a-b)(b-c)(a+b+c), [2,1,4] -> +-21, negative controls),
+                                       subtraction-free distNat & additive omega_decompose (zero div/mod),
+                                       universal tri-partition optimality on Omega_m = {1, ..., 6m+3} for
+                                       ALL m : Nat (Open Frontier #1 closed: unique minimizer p* = 3m+2
+                                       with V = 2 vs. V(p) >= 6 for all p != 3m+2), concrete Omega_3
+                                       center 11 sums (37, 36, 37), and channel_21_triple_lock
+
+Package: isolated standalone bare-Lean 4 package (0 Mathlib, set_option genInjectivity false on every structure).
+Toolchain: leanprover/lean4:v4.33.1 (Lake 5.0.0-src+819816b).
+Build artifacts land strictly in VerifyChannelTriadic/.lake.
+
+Raw, unfiltered output of every step is in out/:
+  01_build.txt              fresh `lake build -v` (no .lake or lake-manifest.json existed beforehand)
+  02_diagnostics.txt        `lake env lean FILE` on each of the three modules: every diagnostic emitted
+  03_kernel_audit.txt       AuditChannelTriadic.lean: collectAxioms on every constant of each module
+  04_kernel_control.txt     AuditControl.lean: positive control for the same collectAxioms call
+  05_lexical.txt            zero_axiom_hygiene.py --selftest, then the three modules + audit/referee files
+  06_natops.txt             zero_axiom_natops.py: NatOpsControl positive control, then each module (no --allow)
+  07_referee_check.txt      `lake env lean --trust=0 RefereeCheck.lean`: zero-trust .olean replay + native #print axioms
+  08_transitive_closure.txt AuditClosure.lean: full BFS over all reachable target + Init constants (axioms & NatOps)
+
+RESULTS
+-------
+Build      exit 0; 5/5 jobs; 0 errors, 0 warnings (02_diagnostics: exit 0 and 0 diagnostics on all 3 files).
+
+Kernel     467 constants, 0 with axioms:
+             ChannelTriadic.Core             273 constants, with axioms: 0
+             ChannelTriadic.ChannelGraph      98 constants, with axioms: 0
+             ChannelTriadic.TriadicChannel21  96 constants, with axioms: 0
+           Positive control (AuditControl.lean):
+             Classical.em         -> #[propext, Classical.choice, Quot.sound]
+             funext               -> #[Quot.sound]
+             Nat.add_right_cancel -> #[propext]
+           The kernel audit detects axioms.
+
+Lexical    zero_axiom_hygiene.py --selftest: PASS (14 hits, 14 expected).
+           All 3 ChannelTriadic modules + AuditChannelTriadic.lean + RefereeCheck.lean:
+             FORBIDDEN=0 MACRO=0 REVIEW=0 (zero decide, zero simp, zero omega, zero grep).
+
+NatOps     Positive control (NatOpsControl.lean):
+             HIT NatOpsControl.sampleNatSub Nat-operator HSub.hSub (exit 1).
+           All 3 ChannelTriadic modules (no --allow list):
+             467 declarations scanned, 0 allowed, 0 unallowed Nat sub/div/mod (exit 0).
+
+Referee    `lake env lean --trust=0 RefereeCheck.lean`:
+             exit 0; 21/21 headline theorems & controls report "does not depend on any axioms".
+
+Closure    AuditClosure.lean full transitive BFS:
+             TARGET_CONSTANTS: 467
+             TRANSITIVE_CLOSURE_TOTAL: 598
+             EXTERNAL_CONSTANTS_COUNT: 131
+             EXTERNAL_MODULES_COUNT: 4 (Init.Core, Init.Data.Nat.Basic, Init.Prelude, Init.SizeOf)
+             TRANSITIVE_AXIOM_HITS: 0
+             TRANSITIVE_NATOP_HITS: 0

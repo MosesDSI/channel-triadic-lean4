@@ -1,0 +1,6 @@
+﻿=== lake env lean AuditChannelTriadic.lean
+ChannelTriadic.Core: 273 constants, with axioms: 0
+ChannelTriadic.ChannelGraph: 98 constants, with axioms: 0
+ChannelTriadic.TriadicChannel21: 96 constants, with axioms: 0
+TOTAL: 467 constants, with axioms: 0
+exit 0

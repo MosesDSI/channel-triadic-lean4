@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+title: "Discrete Channel Cut-Resistance, S3 Parity-21 & Universal Omega_m Tri-Partition Optimality in Zero-Axiom Lean 4"
+message: "If you reference this Lean 4 formalization or its 8-gate zero-axiom verification bundle, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Pearson"
+    given-names: "Jonathon"
+    alias: "MosesDSI"
+  - name: "Google Gemini (via Antigravity)"
+repository-code: "https://github.com/MosesDSI/channel-triadic-lean4"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-31"
+keywords:
+  - lean4
+  - zero-axiom
+  - graph-theory
+  - cut-resistance
+  - channel-capacity
+  - tri-partition
+  - phantom-middle
+  - s3-parity
+  - constructive-mathematics
+abstract: >-
+  A self-contained, zero-Mathlib, zero-axiom, zero-transitive-NatOps Lean 4
+  (v4.33.1) formalization establishing integer k as finite cut-resistant
+  communication channel multiplicity (k internally vertex-disjoint relay paths
+  survive every cut of < k nodes, with a shared-bottleneck negative control)
+  and locking the number 21 across three independent structures: pure additive
+  pairwise channel count edgeCount 7 = 21 (K_7, zero division), exact S3 signed
+  parity determinant det3 = (a - b)(b - c)(a + b + c) = +-21 on [2, 1, 4] over
+  subtraction-free DZ, and universal tri-partition optimality on
+  Omega_m = {1, ..., 6m + 3} for all m : Nat (proving p* = 3m + 2 uniquely
+  minimizes balance variance V = 2 with class distance sums (3m(m+1)+1,
+  3m(m+1), 3m(m+1)+1) while every p != 3m + 2 has V(p) >= 6, instantiating at
+  m = 3 to Omega_3 = {1..21}, center 11, sums (37, 36, 37)). Audited via 8
+  automated clean-room gates with zero grep.

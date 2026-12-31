@@ -1,0 +1,13 @@
+﻿=== zero_axiom_hygiene.py --selftest
+selftest: PASS (14 hits, 14 expected)
+exit 0
+=== zero_axiom_hygiene.py on ChannelTriadic (3 modules) + audit/referee files
+== ChannelTriadic\Core.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== ChannelTriadic\ChannelGraph.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== ChannelTriadic\TriadicChannel21.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== AuditChannelTriadic.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== RefereeCheck.lean: FORBIDDEN=0 MACRO=0 REVIEW=0
+== AuditControl.lean: FORBIDDEN=2 MACRO=0 REVIEW=0
+   FORBIDDEN L6    [Classical] for n in [`Classical.em, `funext, `Nat.add_right_cancel] do
+   FORBIDDEN L6    [funext] for n in [`Classical.em, `funext, `Nat.add_right_cancel] do
+exit 1

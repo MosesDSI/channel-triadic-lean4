@@ -1,0 +1,15 @@
+name = "VerifyChannelTriadic"
+version = "0.1.0"
+defaultTargets = ["ChannelTriadic"]
+
+[[lean_lib]]
+name = "ChannelTriadic"
+roots = [
+  "ChannelTriadic.Core",
+  "ChannelTriadic.ChannelGraph",
+  "ChannelTriadic.TriadicChannel21"
+]
+
+[[lean_lib]]
+name = "NatOpsControl"
+roots = ["NatOpsControl"]
